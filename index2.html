@@ -18,7 +18,7 @@ overflow:hidden;
 color:#7cecff;
 }
 
-/* animated grid */
+/* background grid */
 body::before{
 content:"";
 position:absolute;
@@ -83,7 +83,7 @@ margin-top:15px;
 min-height:40px;
 }
 
-/* ERROR SHAKE */
+/* shake error */
 .shake{
 animation:shake 0.4s;
 }
@@ -96,8 +96,8 @@ animation:shake 0.4s;
 100%{transform:translateX(0);}
 }
 
-/* BIG 5 */
-#five{
+/* result number */
+#result{
 display:none;
 font-size:180px;
 font-weight:bold;
@@ -130,7 +130,7 @@ to{box-shadow:0 0 35px #4fdcff;}
 
 <body>
 
-<div class="panel" id="panel">
+<div class="panel">
 
 <h2>SYSTEM ACCESS</h2>
 
@@ -140,7 +140,7 @@ to{box-shadow:0 0 35px #4fdcff;}
 
 <div id="msg"></div>
 
-<div id="five">5</div>
+<div id="result">1</div>
 
 </div>
 
@@ -149,26 +149,27 @@ to{box-shadow:0 0 35px #4fdcff;}
 function check(){
 
 let val = document.getElementById("code").value;
-let panel = document.getElementById("panel");
 let msg = document.getElementById("msg");
 
 if(val === "1514529121291514"){
 
-panel.classList.add("glitch");
-
 msg.innerHTML="ACCESS GRANTED";
 
 setTimeout(()=>{
+
 document.getElementById("code").style.display="none";
 document.querySelector("button").style.display="none";
-document.getElementById("five").style.display="block";
+document.getElementById("result").style.display="block";
 msg.innerHTML="";
+
 },700);
 
 }else{
 
-panel.classList.add("shake");
 msg.innerHTML="ACCESS DENIED";
+
+let panel = document.querySelector(".panel");
+panel.classList.add("shake");
 
 setTimeout(()=>{
 panel.classList.remove("shake");
